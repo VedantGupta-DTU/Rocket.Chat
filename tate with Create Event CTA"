@@ -1,0 +1,28 @@
+warning: in the working copy of 'apps/meteor/client/views/outlookCalendar/OutlookEventsList/OutlookEventsList.tsx', CRLF will be replaced by LF the next time Git touches it
+[1mdiff --git a/apps/meteor/client/views/outlookCalendar/OutlookEventsList/OutlookEventsList.tsx b/apps/meteor/client/views/outlookCalendar/OutlookEventsList/OutlookEventsList.tsx[m
+[1mindex ae7819b422..cce36b3d28 100644[m
+[1m--- a/apps/meteor/client/views/outlookCalendar/OutlookEventsList/OutlookEventsList.tsx[m
+[1m+++ b/apps/meteor/client/views/outlookCalendar/OutlookEventsList/OutlookEventsList.tsx[m
+[36m@@ -1,4 +1,4 @@[m
+[31m-import { Box, States, StatesIcon, StatesTitle, StatesSubtitle, ButtonGroup, Button, Throbber } from '@rocket.chat/fuselage';[m
+[32m+[m[32mimport { Box, States, StatesIcon, StatesTitle, StatesSubtitle, StatesAction, StatesActions, ButtonGroup, Button, Throbber } from '@rocket.chat/fuselage';[m
+ import { useResizeObserver } from '@rocket.chat/fuselage-hooks';[m
+ import {[m
+ 	VirtualizedScrollbars,[m
+[36m@@ -65,7 +65,15 @@[m [mconst OutlookEventsList = ({ onClose, changeRoute }: OutlookEventsListProps): Re[m
+ 					{!calendarListResult.isPending && total === 0 && ([m
+ 						<States>[m
+ 							<StatesIcon name='calendar' />[m
+[31m-							<StatesTitle>{t('No_history')}</StatesTitle>[m
+[32m+[m							[32m<StatesTitle>{t('No_events_for_today')}</StatesTitle>[m
+[32m+[m							[32m<StatesSubtitle>{t('Take_a_break_or_create_an_event_to_get_started')}</StatesSubtitle>[m
+[32m+[m							[32m{outlookUrl && ([m
+[32m+[m								[32m<StatesActions>[m
+[32m+[m									[32m<StatesAction icon='new-window' onClick={() => window.open(outlookUrl, '_blank')}>[m
+[32m+[m										[32m{t('Create_Event')}[m
+[32m+[m									[32m</StatesAction>[m
+[32m+[m								[32m</StatesActions>[m
+[32m+[m							[32m)}[m
+ 						</States>[m
+ 					)}[m
+ 					{calendarListResult.isSuccess && calendarListResult.data.length > 0 && ([m
